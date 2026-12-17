@@ -1,0 +1,1815 @@
+/* ==========================================================================
+   ธีมลายไทย & Liquid Glass สำหรับเว็บไซต์ "ลอก้อ"
+   แก้ไขสีหลักหรือฟอนต์ได้ที่ตัวแปร :root ด้านล่าง
+   ========================================================================== */
+
+:root {
+  --bg-dark: #100b07;
+  --bg-espresso: #1c130b;
+  --bg-ivory: #faf6ee;
+  --text-light: #fdf9f0;
+  --text-muted-light: rgba(250, 241, 224, 0.76);
+  --text-dark: #281b10;
+  --text-muted-dark: #6b5642;
+
+  /* โทนทองลายไทย */
+  --gold-bright: #fce4a6;
+  --gold-primary: #e0ad4f;
+  --gold-deep: #a57022;
+  --gold-border: rgba(235, 189, 102, 0.34);
+
+  /* Liquid Glass Tokens */
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 246, 228, 0.08) 48%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  --glass-border: rgba(255, 243, 219, 0.32);
+  --glass-highlight: rgba(255, 255, 255, 0.48);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    inset 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 28px 72px rgba(0, 0, 0, 0.52),
+    0 0 42px rgba(224, 173, 79, 0.14);
+
+  /* ฟอนต์ */
+  --font-display: "Noto Serif Thai", "Charm", Georgia, serif;
+  --font-sans: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+
+  /* จังหวะการเคลื่อนไหวแบบ Liquid Spring */
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-ivory);
+  color: var(--text-dark);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   แถบเมนูด้านบน (Top Navigation)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 0 28px;
+  background: linear-gradient(180deg, rgba(16, 11, 7, 0.86) 0%, rgba(16, 11, 7, 0.56) 100%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(235, 189, 102, 0.18);
+  transition: background 0.35s var(--ease-liquid), border-color 0.35s var(--ease-liquid);
+}
+
+.site-header.scrolled {
+  background: rgba(16, 11, 7, 0.88);
+  border-bottom-color: rgba(235, 189, 102, 0.28);
+}
+
+.header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-emblem {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 2px 8px rgba(224, 173, 79, 0.35));
+}
+
+.brand-emblem svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #fff2c6 0%, #e4b152 65%, #b97d24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.main-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-items {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(250, 241, 224, 0.88);
+  font-size: 0.9rem;
+  font-weight: 400;
+  white-space: nowrap;
+  transition:
+    color 0.28s var(--ease-liquid),
+    background 0.28s var(--ease-liquid),
+    border-color 0.28s var(--ease-liquid),
+    box-shadow 0.28s var(--ease-liquid),
+    transform 0.28s var(--ease-liquid);
+}
+
+.nav-home-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Hover แบบ Liquid Glass Pill */
+.nav-pill:hover {
+  color: #fff8ea;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 244, 214, 0.06));
+  border-color: rgba(255, 240, 206, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 6px 18px rgba(0, 0, 0, 0.24);
+  transform: translateY(-1px);
+}
+
+.nav-pill.active {
+  color: #241609;
+  font-weight: 600;
+  background: linear-gradient(180deg, #f3cf83 0%, #c99136 100%);
+  border-color: rgba(255, 242, 204, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 6px 20px rgba(212, 162, 72, 0.28);
+}
+
+.nav-pill.is-selected {
+  color: #fff9ec;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(224, 173, 79, 0.18));
+  border-color: rgba(252, 228, 166, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 8px 24px rgba(224, 173, 79, 0.18);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-glass-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 240, 206, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-light);
+  display: grid;
+  place-items: center;
+  transition: all 0.28s var(--ease-liquid);
+}
+
+.icon-glass-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(252, 228, 166, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.28);
+  transform: translateY(-1px);
+}
+
+.admin-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 240, 206, 0.24);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  color: rgba(253, 249, 240, 0.9);
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.28s var(--ease-liquid);
+}
+
+.admin-glass-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.admin-glass-btn:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(224, 173, 79, 0.16));
+  border-color: rgba(252, 228, 166, 0.55);
+  transform: translateY(-1px);
+}
+
+.admin-glass-btn.is-admin-active {
+  background: linear-gradient(180deg, rgba(245, 211, 134, 0.28), rgba(204, 147, 56, 0.22));
+  border-color: rgba(252, 228, 166, 0.72);
+  color: var(--gold-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 20px rgba(224, 173, 79, 0.24);
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+/* Mobile Liquid Glass Drawer */
+.mobile-nav-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0 18px;
+  border-top: 1px solid rgba(255, 238, 198, 0.14);
+}
+
+.mobile-nav-drawer.open {
+  display: flex;
+}
+
+/* ==========================================================================
+   Hero Section (ส่วนหัวเว็บตามโครงสร้างในภาพอ้างอิง)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px 28px 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-dark);
+  overflow: hidden;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+  transform: scale(1.01);
+}
+
+/* ไล่แสงเงาให้ฝั่งซ้ายอ่านง่ายและฝั่งขวาโชว์กลองลอก้อชัดเจน */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12, 8, 5, 0.88) 0%, rgba(16, 11, 7, 0.68) 42%, rgba(16, 11, 7, 0.18) 76%, rgba(12, 8, 5, 0.35) 100%),
+    linear-gradient(180deg, rgba(12, 8, 5, 0.62) 0%, rgba(12, 8, 5, 0.05) 35%, rgba(12, 8, 5, 0.45) 75%, rgba(12, 8, 5, 0.92) 100%);
+}
+
+/* ลายเส้นไทยจาง ๆ เป็นพื้นผิว */
+.hero-thai-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, #f6d587 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* ลายกนกไทยมุมล่างซ้าย-ขวา */
+.kanok-corner {
+  position: absolute;
+  bottom: 34px;
+  width: 240px;
+  height: 165px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.kanok-left {
+  left: -10px;
+}
+
+.kanok-right {
+  right: -10px;
+}
+
+.hero-content-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  width: 100%;
+  margin: auto auto 0;
+  padding-top: 28px;
+  padding-bottom: 32px;
+}
+
+.hero-text-block {
+  max-width: 560px;
+  text-align: center;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 6.8vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #fff6da 0%, #f5cf7a 48%, #c78b2b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.72));
+}
+
+.thai-flourish {
+  width: min(350px, 88%);
+  margin: 10px auto 16px;
+}
+
+.thai-flourish-sm {
+  width: min(220px, 70%);
+  margin: 22px auto 0;
+}
+
+.thai-flourish svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-subtitle {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.3vw, 1.85rem);
+  font-weight: 600;
+  color: #f8efe0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+}
+
+.hero-quote {
+  margin: 0;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  font-weight: 300;
+  color: var(--text-muted-light);
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.quote-mark {
+  color: var(--gold-bright);
+  font-family: Georgia, serif;
+  font-size: 1.2em;
+  margin: 0 4px;
+}
+
+/* ปุ่มลูกศรตรงกลาง */
+.hero-scroll-btn {
+  position: relative;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  margin: 10px auto 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 228, 166, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  color: var(--gold-bright);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s var(--ease-liquid), background 0.3s var(--ease-liquid);
+}
+
+.hero-scroll-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hero-scroll-btn:hover {
+  transform: translateY(3px);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ==========================================================================
+   แถวการ์ดเมนู 6 หมวดด้านล่าง Hero (ธีมลายไทย + Hover Liquid Glass)
+   ========================================================================== */
+.menu-cards-dock {
+  position: relative;
+  z-index: 3;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.menu-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 10px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(235, 189, 102, 0.38);
+  background: linear-gradient(160deg, rgba(44, 29, 16, 0.84) 0%, rgba(21, 14, 9, 0.88) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  color: var(--text-light);
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.22),
+    0 12px 30px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.36s var(--ease-liquid),
+    border-color 0.36s var(--ease-liquid),
+    box-shadow 0.36s var(--ease-liquid),
+    background 0.36s var(--ease-liquid);
+}
+
+/* กรอบเส้นทองด้านในสไตล์ไทย */
+.menu-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 11px;
+  border: 1px solid rgba(242, 206, 126, 0.22);
+  pointer-events: none;
+  transition: border-color 0.36s var(--ease-liquid);
+}
+
+/* ลำแสง Liquid Refraction Sweep ตอน Hover */
+.menu-card::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -60%;
+  width: 140%;
+  height: 220%;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.16) 48%,
+    rgba(252, 228, 166, 0.22) 52%,
+    transparent 68%
+  );
+  transform: translateX(-60%) rotate(8deg);
+  transition: transform 0.65s var(--ease-liquid);
+  pointer-events: none;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(252, 228, 166, 0.72);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(56, 36, 18, 0.74) 55%, rgba(28, 18, 10, 0.85) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 20px 42px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(224, 173, 79, 0.24);
+}
+
+.menu-card:hover::before {
+  border-color: rgba(252, 228, 166, 0.45);
+}
+
+.menu-card:hover::after {
+  transform: translateX(70%) rotate(8deg);
+}
+
+.menu-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* ลายมุมไทยเล็ก ๆ บนการ์ด */
+.card-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(246, 213, 135, 0.55);
+  border-style: solid;
+  pointer-events: none;
+}
+.card-corner.tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; border-radius: 4px 0 0 0; }
+.card-corner.tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; border-radius: 0 4px 0 0; }
+.card-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; border-radius: 0 0 0 4px; }
+.card-corner.br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; border-radius: 0 0 4px 0; }
+
+.menu-card-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff6e3;
+  transition: transform 0.35s var(--ease-liquid), color 0.35s var(--ease-liquid);
+}
+
+.menu-card-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.menu-card:hover .menu-card-icon {
+  transform: scale(1.08);
+  color: var(--gold-bright);
+}
+
+.menu-card-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 1.02vw, 0.98rem);
+  font-weight: 600;
+  color: #fff8ea;
+}
+
+.menu-card-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: rgba(246, 224, 184, 0.76);
+  line-height: 1.4;
+}
+
+.menu-card-dot {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold-bright);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.menu-card.has-content .menu-card-dot {
+  opacity: 1;
+}
+
+.hero-bottom-arc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 52px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-bottom-arc svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   พื้นที่ว่างสำหรับใส่ข้อมูลเพิ่มเติมด้านล่าง (Editable Canvas)
+   ========================================================================== */
+.editable-canvas {
+  background: var(--bg-ivory);
+  padding: 56px 28px 72px;
+}
+
+.canvas-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.canvas-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.canvas-eyebrow {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(165, 112, 34, 0.1);
+  border: 1px solid rgba(165, 112, 34, 0.25);
+  color: var(--gold-deep);
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.canvas-header h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--text-dark);
+}
+
+.canvas-header p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-muted-dark);
+}
+
+.canvas-header code {
+  background: rgba(165, 112, 34, 0.12);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.86em;
+  color: #7c4d0f;
+}
+
+.canvas-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.canvas-slot-card {
+  position: relative;
+  padding: 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px dashed rgba(165, 112, 34, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.25s var(--ease-liquid), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.canvas-slot-card:hover {
+  transform: translateY(-2px);
+  border-style: solid;
+  border-color: rgba(165, 112, 34, 0.55);
+  box-shadow: 0 12px 28px rgba(40, 27, 16, 0.06);
+}
+
+.canvas-slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.canvas-slot-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text-dark);
+}
+
+.canvas-slot-status {
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(107, 86, 66, 0.1);
+  color: var(--text-muted-dark);
+  white-space: nowrap;
+}
+
+.canvas-slot-status.filled {
+  background: rgba(165, 112, 34, 0.16);
+  color: #7c4d0f;
+  font-weight: 500;
+}
+
+.canvas-slot-preview {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted-dark);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.canvas-slot-btn {
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(165, 112, 34, 0.32);
+  background: transparent;
+  color: #7c4d0f;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.22s ease;
+}
+
+.canvas-slot-btn:hover {
+  background: #7c4d0f;
+  color: #fff;
+}
+
+.site-footer {
+  background: var(--bg-ivory);
+  border-top: 1px solid rgba(165, 112, 34, 0.16);
+  padding: 20px 28px 28px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted-dark);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   LIQUID GLASS POPUP MODAL (คลีน โปร่งแสง เคลือบเงากระจกเหลว)
+   ========================================================================== */
+.glass-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 7, 4, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s var(--ease-liquid), visibility 0.32s var(--ease-liquid);
+}
+
+.glass-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.liquid-glass-modal {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(86vh, 820px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(36px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(36px) saturate(185%) brightness(1.06);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: #fffaf0;
+  overflow: hidden;
+  transform: scale(0.93) translateY(18px);
+  opacity: 0;
+  transition:
+    transform 0.44s var(--ease-liquid),
+    opacity 0.34s var(--ease-liquid);
+}
+
+.glass-modal-backdrop.is-open .liquid-glass-modal {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* แสงสะท้อนขอบด้านบนแบบ Liquid Glass */
+.glass-specular-sheen {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 35%,
+    rgba(252, 228, 166, 0.85) 50%,
+    rgba(255, 255, 255, 0.72) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.liquid-glass-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 18% 0%,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(252, 228, 166, 0.06) 28%,
+    transparent 58%
+  );
+  pointer-events: none;
+}
+
+.modal-header {
+  position: relative;
+  z-index: 1;
+  padding: 24px 26px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.modal-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--gold-bright);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 245, 220, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.modal-icon-badge svg {
+  width: 24px;
+  height: 24px;
+}
+
+.modal-tag {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--gold-bright);
+  letter-spacing: 0.03em;
+  opacity: 0.92;
+}
+
+.modal-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.glass-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 220, 0.28);
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff9ee;
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.24s var(--ease-liquid);
+}
+
+.glass-chip-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.glass-chip-btn:hover,
+.glass-chip-btn.is-active {
+  background: rgba(252, 228, 166, 0.26);
+  border-color: rgba(252, 228, 166, 0.6);
+  color: #fff;
+}
+
+.glass-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.24s var(--ease-liquid);
+}
+
+.glass-close-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.glass-close-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: rotate(90deg);
+}
+
+/* เส้นคั่นลายไทยในป๊อปอัพ */
+.modal-thai-divider {
+  position: relative;
+  z-index: 1;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(252, 228, 166, 0.42), transparent);
+}
+
+.divider-diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--gold-bright);
+  transform: rotate(45deg);
+  opacity: 0.85;
+}
+
+/* เนื้อหาภายในป๊อปอัพ */
+.modal-body {
+  position: relative;
+  z-index: 1;
+  padding: 20px 26px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 240, 200, 0.28) transparent;
+}
+
+.modal-lead {
+  margin: 0;
+  font-size: 0.96rem;
+  color: rgba(255, 250, 240, 0.88);
+  line-height: 1.7;
+}
+
+/* การ์ดบล็อกข้อมูลแบบ Clean Frosted Glass */
+.glass-content-block {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 246, 225, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.glass-content-block h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.glass-block-text {
+  margin: 0;
+  font-size: 0.93rem;
+  color: rgba(255, 252, 245, 0.92);
+  white-space: pre-line;
+}
+
+.glass-empty-slot {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 242, 208, 0.32);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 245, 226, 0.68);
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inline-add-link {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 228, 166, 0.42);
+  background: rgba(252, 228, 166, 0.14);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.inline-add-link:hover {
+  background: rgba(252, 228, 166, 0.28);
+}
+
+/* ช่องสื่อ (Video / Audio Placeholder) */
+.glass-media-box {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 246, 225, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.glass-media-empty {
+  min-height: 120px;
+  border-radius: 12px;
+  border: 1px dashed rgba(252, 228, 166, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  gap: 6px;
+  color: rgba(255, 248, 232, 0.78);
+  font-size: 0.86rem;
+}
+
+.glass-video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}
+
+.glass-audio-player {
+  width: 100%;
+  border-radius: 999px;
+}
+
+/* โหมดแก้ไขเนื้อหาภายในป๊อปอัพ */
+.edit-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.edit-label {
+  font-size: 0.8rem;
+  color: var(--gold-bright);
+  font-weight: 500;
+}
+
+.glass-input,
+.glass-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 245, 220, 0.28);
+  background: rgba(15, 11, 7, 0.42);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.glass-input:focus,
+.glass-textarea:focus {
+  border-color: var(--gold-bright);
+  background: rgba(15, 11, 7, 0.58);
+}
+
+.glass-textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.edit-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.edit-toolbar-left,
+.edit-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.glass-primary-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 246, 214, 0.65);
+  background: linear-gradient(180deg, #f5d386 0%, #cc9338 100%);
+  color: #241609;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(212, 162, 72, 0.3);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.glass-primary-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.glass-secondary-btn {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 220, 0.26);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff9ee;
+  font-size: 0.82rem;
+  transition: background 0.2s ease;
+}
+
+.glass-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ส่วนท้ายของป๊อปอัพ */
+.modal-footer {
+  position: relative;
+  z-index: 1;
+  padding: 14px 26px 20px;
+  border-top: 1px solid rgba(255, 245, 220, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-quick-switch {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.quick-dot-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 220, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 248, 232, 0.78);
+  font-size: 0.74rem;
+  white-space: nowrap;
+  transition: all 0.22s ease;
+}
+
+.quick-dot-pill:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.quick-dot-pill.active {
+  background: rgba(252, 228, 166, 0.24);
+  border-color: rgba(252, 228, 166, 0.55);
+  color: var(--gold-bright);
+  font-weight: 500;
+}
+
+.modal-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.glass-nav-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 220, 0.24);
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: all 0.22s ease;
+}
+
+.glass-nav-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.glass-nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ==========================================================================
+   Liquid Glass Search Popup
+   ========================================================================== */
+.liquid-glass-search {
+  width: min(560px, 100%);
+  max-height: 75vh;
+}
+
+.search-input-row {
+  position: relative;
+  z-index: 1;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 245, 220, 0.16);
+}
+
+.search-row-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.search-glass-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-glass-input::placeholder {
+  color: rgba(255, 248, 232, 0.56);
+}
+
+.search-results-list {
+  position: relative;
+  z-index: 1;
+  padding: 12px 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-result-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 245, 220, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all 0.22s ease;
+}
+
+.search-result-item:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(252, 228, 166, 0.42);
+}
+
+.search-result-item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--gold-bright);
+}
+
+.search-result-item span {
+  font-size: 0.8rem;
+  color: rgba(255, 248, 232, 0.72);
+}
+
+/* ==========================================================================
+   Media Galleries & Empty Waiting State (Images / Videos / Audios)
+   ========================================================================== */
+.glass-empty-center {
+  padding: 34px 20px;
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 242, 208, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+  color: rgba(255, 248, 232, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.glass-empty-center strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: rgba(255, 248, 232, 0.9);
+}
+
+.glass-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.glass-gallery-card {
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 246, 225, 0.24);
+  background: rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-liquid), border-color 0.25s ease;
+}
+
+.glass-gallery-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(252, 228, 166, 0.6);
+}
+
+.glass-gallery-card img {
+  width: 100%;
+  height: 138px;
+  object-fit: cover;
+  display: block;
+}
+
+.glass-gallery-card figcaption {
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  color: rgba(255, 248, 232, 0.85);
+}
+
+.glass-media-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.glass-media-caption {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 248, 232, 0.82);
+}
+
+/* ==========================================================================
+   Admin Login & No-Code Studio Modals (Liquid Glass)
+   ========================================================================== */
+.liquid-glass-login {
+  width: min(440px, 100%);
+}
+
+.login-error-msg {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(220, 72, 72, 0.22);
+  border: 1px solid rgba(255, 130, 130, 0.42);
+  color: #ffd5d5;
+  font-size: 0.84rem;
+}
+
+.login-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(255, 248, 232, 0.68);
+}
+
+.login-hint code {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--gold-bright);
+}
+
+.login-submit-btn {
+  width: 100%;
+  padding: 11px 18px;
+  margin-top: 4px;
+}
+
+.liquid-glass-studio {
+  width: min(980px, 100%);
+  max-height: min(90vh, 880px);
+}
+
+.save-toast {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(116, 214, 146, 0.22);
+  border: 1px solid rgba(145, 235, 174, 0.45);
+  color: #d6ffe2;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.studio-tabs {
+  position: relative;
+  z-index: 1;
+  padding: 0 26px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 245, 220, 0.16);
+}
+
+.studio-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 220, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 248, 232, 0.82);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.24s var(--ease-liquid);
+}
+
+.studio-tab:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.studio-tab.active {
+  background: linear-gradient(180deg, #f5d386 0%, #cc9338 100%);
+  border-color: rgba(255, 246, 214, 0.7);
+  color: #241609;
+  font-weight: 600;
+}
+
+.studio-body {
+  padding: 20px 26px 26px;
+}
+
+.studio-pane {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.studio-pane.active {
+  display: flex;
+}
+
+.studio-split {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.studio-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 245, 220, 0.18);
+}
+
+.studio-slot-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 245, 220, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 248, 232, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+  transition: all 0.2s ease;
+}
+
+.studio-slot-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.studio-slot-btn.active {
+  background: rgba(252, 228, 166, 0.22);
+  border-color: rgba(252, 228, 166, 0.58);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.studio-editor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.studio-section-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 245, 220, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.studio-section-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--gold-bright);
+}
+
+.studio-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.icon-picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icon-choice-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 245, 220, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.icon-choice-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.icon-choice-btn.active {
+  background: rgba(252, 228, 166, 0.26);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.upload-pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 228, 166, 0.45);
+  background: rgba(252, 228, 166, 0.16);
+  color: var(--gold-bright);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.upload-pill-label:hover {
+  background: rgba(252, 228, 166, 0.28);
+}
+
+.upload-pill-label input[type="file"] {
+  display: none;
+}
+
+.studio-item-row {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(15, 11, 7, 0.34);
+  border: 1px solid rgba(255, 245, 220, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studio-thumb {
+  width: 100%;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.studio-danger-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 130, 130, 0.42);
+  background: rgba(220, 72, 72, 0.18);
+  color: #ffd5d5;
+  font-size: 0.78rem;
+}
+
+.studio-danger-btn:hover {
+  background: rgba(220, 72, 72, 0.34);
+}
+
+.code-preview-box {
+  width: 100%;
+  min-height: 240px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 245, 220, 0.22);
+  background: rgba(10, 8, 5, 0.62);
+  color: #f7e6bf;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Lightbox */
+.liquid-glass-lightbox {
+  width: min(860px, 100%);
+  padding: 18px;
+  align-items: center;
+  gap: 10px;
+}
+
+.liquid-glass-lightbox img {
+  max-width: 100%;
+  max-height: 74vh;
+  border-radius: 16px;
+  object-fit: contain;
+}
+
+.liquid-glass-lightbox p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 248, 232, 0.88);
+}
+
+.lightbox-close {
+  align-self: flex-end;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .menu-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: grid;
+  }
+
+  .canvas-slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    padding: 0 16px;
+  }
+
+  .hero-section {
+    padding: 88px 16px 76px;
+  }
+
+  .hero-vignette {
+    background:
+      linear-gradient(180deg, rgba(12, 8, 5, 0.78) 0%, rgba(16, 11, 7, 0.56) 45%, rgba(12, 8, 5, 0.92) 100%);
+  }
+
+  .hero-bg-image {
+    object-position: 68% center;
+  }
+
+  .hero-text-block {
+    margin: 0 auto;
+  }
+
+  .menu-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .menu-card {
+    padding: 16px 10px;
+  }
+
+  .canvas-slots-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-split,
+  .studio-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-tabs,
+  .studio-body {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .admin-glass-btn span {
+    display: none;
+  }
+
+  .admin-glass-btn {
+    padding: 0 11px;
+  }
+
+  .glass-modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-header {
+    padding: 18px 18px 14px;
+  }
+
+  .modal-body {
+    padding: 16px 18px 20px;
+  }
+
+  .modal-footer {
+    padding: 12px 18px 16px;
+  }
+}
