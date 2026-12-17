@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ลอก้อ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       แถบเมนูนำทางด้านบน (Top Navigation Bar)
+       ======================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brandLink" aria-label="กลับสู่หน้าหลัก">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4C17.5 10.5 15.5 15 20 22C24.5 15 22.5 10.5 20 4Z" fill="url(#goldGrad1)" />
+            <path d="M20 22C13 18.5 8.5 14.5 7 9C10.5 13 14.5 16.5 20 22Z" fill="url(#goldGrad1)" opacity="0.9" />
+            <path d="M20 22C27 18.5 31.5 14.5 33 9C29.5 13 25.5 16.5 20 22Z" fill="url(#goldGrad1)" opacity="0.9" />
+            <path d="M20 23.5C13 22 7.5 20 4.5 16C7 22 12.5 25.5 20 26.5C27.5 25.5 33 22 35.5 16C32.5 20 27 22 20 23.5Z" fill="url(#goldGrad1)" />
+            <path d="M11 29.5C14.5 32 25.5 32 29 29.5C25.5 34 14.5 34 11 29.5Z" fill="url(#goldGrad1)" opacity="0.85" />
+            <defs>
+              <linearGradient id="goldGrad1" x1="4" y1="4" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FCE4A6" />
+                <stop offset="0.55" stop-color="#D9A441" />
+                <stop offset="1" stop-color="#9E6B1E" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name" id="brandName">ลอก้อ</span>
+      </a>
+
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <button type="button" class="nav-pill active" id="navHomeBtn" data-action="home">
+          <svg class="nav-home-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h3.5a.5.5 0 00.5-.5V13.5a1 1 0 011-1h0a1 1 0 011 1V17.5a.5.5 0 00.5.5H15a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+          </svg>
+          <span id="homeLabelText">หน้าหลัก</span>
+        </button>
+
+        <div class="nav-items" id="navItems"></div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-glass-btn" id="searchTrigger" aria-label="ค้นหา" title="ค้นหา (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </button>
+
+        <!-- ปุ่มเข้าเมนูแอดมิน (ล็อกอินเพื่อแก้ไขเว็บได้ทุกส่วนโดยไม่ต้องพึ่งโค้ด) -->
+        <button type="button" class="admin-glass-btn" id="adminTriggerBtn" title="เข้าสู่ระบบแอดมินเพื่อแก้ไขเว็บ">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="9" width="12" height="8" rx="2" />
+            <path d="M7 9V6.5a3 3 0 016 0V9" />
+          </svg>
+          <span id="adminTriggerLabel">แอดมิน</span>
+        </button>
+
+        <button type="button" class="icon-glass-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true"></div>
+  </header>
+
+  <!-- =======================================================================
+       ส่วนหัวเว็บไซต์ (Hero Section) — เหลือเฉพาะ "ลอก้อ" และช่องรอใส่ข้อมูล
+       ======================================================================= -->
+  <main id="top">
+    <section class="hero-section">
+      <div class="hero-backdrop">
+        <img src="assets/hero-drum.jpg" alt="ลอก้อ" class="hero-bg-image" id="heroBgImage" />
+        <div class="hero-vignette"></div>
+        <div class="hero-thai-pattern" aria-hidden="true"></div>
+      </div>
+
+      <div class="kanok-corner kanok-left" aria-hidden="true">
+        <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-10 175C25 140 50 110 80 112C55 96 48 65 70 42C66 72 86 90 116 92C95 112 100 138 135 145C110 156 105 168 118 180H-10V175Z" fill="url(#kanokGradL)" opacity="0.45"/>
+          <path d="M0 175C32 148 75 130 120 138C98 118 102 92 128 80C115 104 128 122 162 126C140 142 150 164 190 176H0V175Z" stroke="url(#kanokStrokeL)" stroke-width="1.4" opacity="0.7"/>
+          <defs>
+            <linearGradient id="kanokGradL" x1="0" y1="40" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F6D587"/>
+              <stop offset="1" stop-color="#7F5216" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="kanokStrokeL" x1="0" y1="80" x2="190" y2="176" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFE6A3"/>
+              <stop offset="1" stop-color="#C88D32" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="kanok-corner kanok-right" aria-hidden="true">
+        <svg viewBox="0 0 260 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M270 175C235 140 210 110 180 112C205 96 212 65 190 42C194 72 174 90 144 92C165 112 160 138 125 145C150 156 155 168 142 180H270V175Z" fill="url(#kanokGradR)" opacity="0.45"/>
+          <path d="M260 175C228 148 185 130 140 138C162 118 158 92 132 80C145 104 132 122 98 126C120 142 110 164 70 176H260V175Z" stroke="url(#kanokStrokeR)" stroke-width="1.4" opacity="0.7"/>
+          <defs>
+            <linearGradient id="kanokGradR" x1="260" y1="40" x2="80" y2="180" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F6D587"/>
+              <stop offset="1" stop-color="#7F5216" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="kanokStrokeR" x1="260" y1="80" x2="70" y2="176" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFE6A3"/>
+              <stop offset="1" stop-color="#C88D32" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- เนื้อหาฝั่งซ้ายของ Hero -->
+      <div class="hero-content-wrap">
+        <div class="hero-text-block">
+          <h1 class="hero-title" id="heroTitle">ลอก้อ</h1>
+
+          <div class="thai-flourish" aria-hidden="true">
+            <svg viewBox="0 0 360 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 14H132" stroke="url(#divLineL)" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M228 14H350" stroke="url(#divLineR)" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M180 4C175 9.5 170 12 162 14C170 16 175 18.5 180 24C185 18.5 190 16 198 14C190 12 185 9.5 180 4Z" fill="#F2CE7E"/>
+              <path d="M150 14C144 10 137 10 132 14C137 18 144 18 150 14Z" stroke="#E5BA64" stroke-width="1.1"/>
+              <path d="M210 14C216 10 223 10 228 14C223 18 216 18 210 14Z" stroke="#E5BA64" stroke-width="1.1"/>
+              <circle cx="156" cy="14" r="1.8" fill="#FCE5A8"/>
+              <circle cx="204" cy="14" r="1.8" fill="#FCE5A8"/>
+              <defs>
+                <linearGradient id="divLineL" x1="10" y1="14" x2="132" y2="14" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#D7A143" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#F7D88C"/>
+                </linearGradient>
+                <linearGradient id="divLineR" x1="228" y1="14" x2="350" y2="14" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F7D88C"/>
+                  <stop offset="1" stop-color="#D7A143" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <p class="hero-subtitle" id="heroSubtitle" hidden></p>
+          <blockquote class="hero-quote" id="heroQuote" hidden>
+            <span class="quote-mark">“</span>
+            <span id="heroQuoteText"></span>
+            <span class="quote-mark">”</span>
+          </blockquote>
+
+          <div class="thai-flourish thai-flourish-sm" id="heroBottomFlourish" aria-hidden="true" hidden>
+            <svg viewBox="0 0 240 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 9H94M146 9H232" stroke="url(#divSm)" stroke-width="1" stroke-linecap="round"/>
+              <path d="M120 3L126 9L120 15L114 9L120 3Z" fill="#E8BE67"/>
+              <circle cx="104" cy="9" r="1.5" fill="#D4A147"/>
+              <circle cx="136" cy="9" r="1.5" fill="#D4A147"/>
+              <defs>
+                <linearGradient id="divSm" x1="8" y1="9" x2="232" y2="9" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C88D32" stop-opacity="0"/>
+                  <stop offset="0.5" stop-color="#F4D284"/>
+                  <stop offset="1" stop-color="#C88D32" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- แถวช่องเมนู (คงช่องว่างไว้รอใส่ข้อมูล) -->
+      <div class="menu-cards-dock">
+        <div class="menu-cards-grid" id="menuCardsGrid" role="list"></div>
+      </div>
+
+      <div class="hero-bottom-arc" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 44C320 8 640 2 960 28C1160 44 1320 56 1440 42V72H0V44Z" fill="#FAF6EE"/>
+          <path d="M0 44C320 8 640 2 960 28C1160 44 1320 56 1440 42" stroke="url(#arcGold)" stroke-width="2.5"/>
+          <defs>
+            <linearGradient id="arcGold" x1="0" y1="30" x2="1440" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#B87A24" stop-opacity="0.2"/>
+              <stop offset="0.35" stop-color="#FCE4A6"/>
+              <stop offset="0.7" stop-color="#D9A043"/>
+              <stop offset="1" stop-color="#9A6418" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter" hidden>
+    <p id="footerText"></p>
+  </footer>
+
+  <!-- =======================================================================
+       1) ป๊อปอัพแสดงข้อมูลเมนูแบบ Liquid Glass
+       ======================================================================= -->
+  <div class="glass-modal-backdrop" id="glassModalBackdrop" aria-hidden="true">
+    <div class="liquid-glass-modal" id="liquidGlassModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="glass-specular-sheen" aria-hidden="true"></div>
+
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon-badge" id="modalIconBadge" aria-hidden="true"></div>
+          <div>
+            <span class="modal-tag" id="modalTag" hidden></span>
+            <h2 class="modal-title" id="modalTitle">รอใส่ข้อมูล</h2>
+          </div>
+        </div>
+
+        <div class="modal-header-actions">
+          <button type="button" class="glass-chip-btn" id="modalEditShortcutBtn" hidden>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.5 3.5l3 3L6.5 16.5H3.5v-3L13.5 3.5z" />
+            </svg>
+            <span>แก้ไขช่องนี้</span>
+          </button>
+
+          <button type="button" class="glass-close-btn" id="modalCloseBtn" aria-label="ปิดหน้าต่าง">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-thai-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-footer">
+        <div class="modal-quick-switch" id="modalQuickSwitch"></div>
+        <div class="modal-nav-arrows">
+          <button type="button" class="glass-nav-arrow" id="modalPrevBtn" aria-label="ช่องก่อนหน้า">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" class="glass-nav-arrow" id="modalNextBtn" aria-label="ช่องถัดไป">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       2) ป๊อปอัพค้นหาแบบ Liquid Glass
+       ======================================================================= -->
+  <div class="glass-modal-backdrop" id="searchModalBackdrop" aria-hidden="true">
+    <div class="liquid-glass-modal liquid-glass-search" role="dialog" aria-modal="true" aria-label="ค้นหา">
+      <div class="glass-specular-sheen" aria-hidden="true"></div>
+      <div class="search-input-row">
+        <svg class="search-row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input type="text" id="searchInput" class="search-glass-input" placeholder="ค้นหาหัวข้อหรือข้อมูลในหน้าเว็บ..." autocomplete="off" />
+        <button type="button" class="glass-close-btn" id="searchCloseBtn" aria-label="ปิดหน้าต่างค้นหา">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="search-results-list" id="searchResultsList"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       3) ป๊อปอัพล็อกอินแอดมิน (Liquid Glass)
+       ======================================================================= -->
+  <div class="glass-modal-backdrop" id="adminLoginBackdrop" aria-hidden="true">
+    <div class="liquid-glass-modal liquid-glass-login" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="glass-specular-sheen" aria-hidden="true"></div>
+
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10" width="16" height="10" rx="2.5" />
+              <path d="M8 10V7a4 4 0 018 0v3" />
+            </svg>
+          </div>
+          <div>
+            <span class="modal-tag">ระบบจัดการเว็บไซต์</span>
+            <h2 class="modal-title" id="loginModalTitle">เข้าสู่ระบบแอดมิน</h2>
+          </div>
+        </div>
+        <button type="button" class="glass-close-btn" id="loginCloseBtn" aria-label="ปิดหน้าต่างเข้าสู่ระบบ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-body" id="adminLoginForm">
+        <div class="edit-field-group">
+          <label class="edit-label" for="loginUsername">ชื่อผู้ใช้ (Username)</label>
+          <input type="text" id="loginUsername" class="glass-input" placeholder="admin" required autocomplete="username" />
+        </div>
+
+        <div class="edit-field-group">
+          <label class="edit-label" for="loginPassword">รหัสผ่าน (Password)</label>
+          <input type="password" id="loginPassword" class="glass-input" placeholder="รหัสผ่านแอดมิน" required autocomplete="current-password" />
+        </div>
+
+        <p class="login-error-msg" id="loginErrorMsg" hidden>ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</p>
+        <p class="login-hint" id="loginHintText">ค่าเริ่มต้น: ชื่อผู้ใช้ <code>admin</code> / รหัสผ่าน <code>loko1234</code> (เปลี่ยนได้หลังเข้าสู่ระบบ)</p>
+
+        <button type="submit" class="glass-primary-btn login-submit-btn">เข้าสู่ระบบเพื่อแก้ไขเว็บไซต์</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       4) แผงจัดการแอดมินแบบไม่ต้องพึ่งโค้ด (Liquid Glass Admin Studio)
+       ======================================================================= -->
+  <div class="glass-modal-backdrop" id="adminStudioBackdrop" aria-hidden="true">
+    <div class="liquid-glass-modal liquid-glass-studio" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+      <div class="glass-specular-sheen" aria-hidden="true"></div>
+
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.2 4.5L19 8.2l-3.5 3.4.8 4.9L12 14.2l-4.3 2.3.8-4.9L5 8.2l4.8-.7L12 3z" />
+            </svg>
+          </div>
+          <div>
+            <span class="modal-tag">โหมดแอดมิน • แก้ไขได้ทุกส่วนโดยไม่ต้องเขียนโค้ด</span>
+            <h2 class="modal-title" id="studioTitle">จัดการเนื้อหาเว็บไซต์</h2>
+          </div>
+        </div>
+
+        <div class="modal-header-actions">
+          <span class="save-toast" id="studioSaveToast" hidden>บันทึกแล้ว</span>
+          <button type="button" class="glass-chip-btn" id="adminLogoutBtn">ออกจากระบบ</button>
+          <button type="button" class="glass-close-btn" id="studioCloseBtn" aria-label="ปิดแผงจัดการแอดมิน">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- แท็บจัดการในแผงแอดมิน -->
+      <div class="studio-tabs" role="tablist">
+        <button type="button" class="studio-tab active" data-tab="hero">หัวเว็บ &amp; พื้นหลัง</button>
+        <button type="button" class="studio-tab" data-tab="menus">ช่องเมนู / รูป / วิดีโอ</button>
+        <button type="button" class="studio-tab" data-tab="code">เพิ่มเป็นโค้ด / ส่งออกไฟล์</button>
+        <button type="button" class="studio-tab" data-tab="account">บัญชีแอดมิน</button>
+      </div>
+
+      <div class="modal-body studio-body" id="studioBody">
+        <!-- แท็บ 1: หัวเว็บ & พื้นหลัง -->
+        <section class="studio-pane active" data-pane="hero" id="paneHero"></section>
+
+        <!-- แท็บ 2: เมนู / เนื้อหา / รูป / วิดีโอ / เสียง -->
+        <section class="studio-pane" data-pane="menus" id="paneMenus"></section>
+
+        <!-- แท็บ 3: เพิ่มเป็นโค้ดในตัว -->
+        <section class="studio-pane" data-pane="code" id="paneCode"></section>
+
+        <!-- แท็บ 4: ตั้งค่าบัญชีแอดมิน -->
+        <section class="studio-pane" data-pane="account" id="paneAccount"></section>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       5) Lightbox ดูรูปภาพขนาดเต็มแบบ Liquid Glass
+       ======================================================================= -->
+  <div class="glass-modal-backdrop" id="imageLightboxBackdrop" aria-hidden="true">
+    <div class="liquid-glass-modal liquid-glass-lightbox" role="dialog" aria-modal="true" aria-label="ดูรูปภาพขนาดใหญ่">
+      <button type="button" class="glass-close-btn lightbox-close" id="lightboxCloseBtn" aria-label="ปิดภาพ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="js/content-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
